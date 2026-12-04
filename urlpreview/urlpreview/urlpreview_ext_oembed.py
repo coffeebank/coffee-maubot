@@ -36,8 +36,8 @@ async def fetch_oembed(self, url_str, json_max_char=2000, html_custom_headers=No
     self.log.debug(f"[urlpreview] [ext_oembed] fetch_json {str(json_raw)[:600]} ...")
     
     return {
-        "title": json_raw.get("title"),
-        "description": json_raw.get("author_name"),
+        "title": json_raw.get("provider_name"),
+        "description": json_raw.get("author_name") + " - " + json_raw.get("title"),
         "image": json_raw.get("thumbnail_url"),
         "image_mxc": None,
         "content_type": None,
